@@ -1,0 +1,58 @@
+"use client";
+import Image from "next/image";
+import Link from "next/link";
+import React from "react";
+import { home_page_data } from "@/data/home";
+import { socials } from "@/data/socials";
+
+const data = home_page_data;
+const Header = () => {
+  return (
+    <div className="head flex items-center w-full justify-between py-10">
+      <img
+        src="/avatar.webp"
+        alt={data.name}
+        className="w-40 h-40 rounded object-cover"
+      />
+      <div className="right flex items-start justify-start flex-col">
+        <h1 className="font-bold text-2xl tracking-tight  leading-none">
+          <span className="isolate list-none opacity-100 visible ease-out mx-0 inline static h-auto antialiased">
+            {data.name}
+          </span>
+        </h1>
+
+        <div className="socials flex items-center flex-wrap gap-2 w-full pb-4 pt-1 ">
+          {socials.map((s, i) => {
+            return (
+              <React.Fragment key={i}>
+                <Link
+                  title={s.name}
+                  href={s.url}
+                  target="_blank"
+                  className="group  relative text-xs text-bg dark:bg-zinc-300 p-1 rounded-sm bg-neutral-800  flex items-center gap-1.5"
+                >
+                  {typeof s.icon === "string" ? (
+                    <Image
+                      alt={s.name}
+                      width={14}
+                      height={14}
+                      className="dark:mix-blend-difference invert"
+                      src={s.icon}
+                    />
+                  ) : (
+                    <s.icon
+                      size={14}
+                      className="text-zinc-100 dark:text-neutral-900"
+                    />
+                  )}
+                </Link>
+              </React.Fragment>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Header;
